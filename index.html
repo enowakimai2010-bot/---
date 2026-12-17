@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>忘れ物ナビ｜学校用</title>
+<style>
+:root{--primary:#4f5bba;--primary2:#6d78d8;--bg:#f5f6fa;--card:#fff;--text:#333;--muted:#70758a;--line:#e5e7ef;--green:#35a86b;--orange:#f19a3e;--red:#e05b63}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(135deg,#4f5bba,#7580df);color:#fff;padding:22px 18px 18px;position:sticky;top:0;z-index:10;box-shadow:0 3px 14px #0002}
+.header-inner{max-width:1100px;margin:auto}.brand{font-size:25px;font-weight:800}.subtitle{font-size:12px;opacity:.9;margin-top:4px}
+nav{max-width:1100px;margin:12px auto 0;display:flex;gap:7px;overflow:auto}.tab{border:0;background:#ffffff2b;color:white;padding:10px 14px;border-radius:12px;cursor:pointer;white-space:nowrap;font-weight:700}.tab.active,.tab:hover{background:#fff;color:var(--primary)}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 60px}.page{display:none}.page.active{display:block}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:18px}.hero h1{margin:0 0 7px;font-size:24px}.hero p{margin:0;color:var(--muted)}
+.searchbar{display:flex;gap:9px;margin-top:18px}.searchbar input{flex:1;padding:14px 15px;border:2px solid var(--line);border-radius:13px;font-size:15px;outline:none}.searchbar input:focus{border-color:var(--primary2)}
+button{font:inherit}.primary{border:0;background:var(--primary);color:white;padding:12px 16px;border-radius:12px;font-weight:800;cursor:pointer}.secondary{border:1px solid var(--line);background:#fff;color:var(--text);padding:10px 14px;border-radius:11px;font-weight:700;cursor:pointer}.danger{background:#fff0f1;color:#c6424b;border:1px solid #ffd1d4}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:0 4px 14px #20204008}.item-icon{font-size:35px}.item-title{font-size:18px;font-weight:800;margin:7px 0}.meta{font-size:13px;color:var(--muted);line-height:1.75}.tag{display:inline-block;background:#eef0ff;color:#4f5bba;border-radius:999px;padding:4px 8px;font-size:12px;margin-top:7px}.claim{width:100%;margin-top:12px}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:25px 0 12px}.section-title h2{font-size:20px;margin:0}.count{font-size:12px;color:var(--muted)}
+.places{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.place-btn{padding:15px 10px;border:1px solid var(--line);background:#fff;border-radius:14px;cursor:pointer;font-weight:700}.place-btn.active,.place-btn:hover{background:#eef0ff;border-color:#c8cdfb;color:var(--primary)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px}.stat .num{font-size:27px;font-weight:900;color:var(--primary)}.stat .label{font-size:12px;color:var(--muted)}
+.dashboard-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:18px}.mini-list{display:grid;gap:10px}.mini{padding:12px;border:1px solid var(--line);border-radius:12px}.mini strong{display:block}.status{font-size:12px;border-radius:999px;padding:4px 8px;display:inline-block;background:#fff3df;color:#a96714}.status.done{background:#e7f8ef;color:#237b4e}.barrow{margin:12px 0}.barlabel{display:flex;justify-content:space-between;font-size:13px}.bar{height:14px;background:#edf0f5;border-radius:99px;overflow:hidden;margin-top:7px;position:relative}.bar span{display:block;height:100%;border-radius:99px}.count-bar{position:absolute;left:0;top:0;background:linear-gradient(90deg,#6d78d8,#4f5bba)}.return-bar{position:absolute;left:0;top:3px;height:8px!important;background:#e05b63;box-shadow:0 0 0 1px #fff8}.bar-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:6px}.bar-legend span{display:inline-flex;align-items:center;gap:5px}.legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block}.purple-dot{background:#5d68c9}.red-dot{background:#e05b63}
+.modal-bg{position:fixed;inset:0;background:#1118;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}.modal-bg.show{display:flex}.modal{background:#fff;width:min(620px,100%);max-height:90vh;overflow:auto;border-radius:20px;padding:22px}.modal h2{margin-top:0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:800}.field input,.field select,.field textarea{padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit}.field textarea{min-height:80px;resize:vertical}.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}.empty{padding:28px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:16px}
+.notice{padding:12px 14px;border-radius:12px;background:#eef7ff;color:#345a7c;margin-bottom:15px;display:none}.notice.show{display:block}
+@media(max-width:720px){.stats{grid-template-columns:1fr 1fr}.dashboard-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.searchbar{flex-direction:column}}
+
+.ai-box{margin-top:12px;padding:13px;border:1px solid #d9ddff;background:#f7f8ff;border-radius:13px}
+.ai-box strong{color:var(--primary)}.ai-box p{margin:5px 0 10px;font-size:12px;color:var(--muted)}
+.ai-row{display:flex;gap:8px;flex-wrap:wrap}.ai-status{font-size:12px;color:var(--muted);margin-top:8px}
+.notify-card{background:#effaf4;border:1px solid #c9ecd8;border-radius:14px;padding:14px;margin-bottom:14px}
+.notify-card h3{margin:0 0 6px;color:#287b50;font-size:16px}.notify-card p{margin:4px 0;font-size:13px}
+.week-modal-list{display:grid;gap:9px;max-height:55vh;overflow:auto}
+.week-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.week-summary .mini-stat{background:#f7f8ff;border-radius:12px;padding:12px;text-align:center}
+.week-summary b{display:block;font-size:22px;color:var(--primary)}
+@media(max-width:600px){.week-summary{grid-template-columns:1fr 1fr}.analysis-points{grid-template-columns:1fr}.barlabel{gap:8px}.barlabel b{font-size:12px}}
+.analysis-banner{background:linear-gradient(135deg,#fff4f4,#fff8f8);border:2px solid #ef8a91;border-left:7px solid #e05b63;border-radius:17px;padding:16px 18px;margin:18px 0}.analysis-banner h3{margin:0 0 7px;color:#c6424b;font-size:18px}.analysis-banner p{margin:5px 0;line-height:1.8}.analysis-points{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:11px}.analysis-point{background:#fff;border:1px solid #ffd7da;border-radius:12px;padding:10px}.analysis-point b{display:block;color:#c6424b;font-size:17px}.photo-first{grid-column:1/-1;background:#f8f9ff;border:1px dashed #cfd4f5;border-radius:14px;padding:13px}.photo-first label{display:block;margin-bottom:6px}.photo-preview img{max-width:230px;max-height:160px;border-radius:12px;margin-top:8px;display:block}.ai-box.teacher-ai{margin-top:10px}.mail-template{background:#fbfbff;border:1px solid #dfe3ff;border-radius:14px;padding:14px}.mail-template .template-preview{background:#fff;border:1px solid #eceef5;border-radius:12px;padding:14px;line-height:1.9;white-space:pre-wrap}.claim-group{margin-bottom:16px}.claim-group-title{display:flex;justify-content:space-between;align-items:center;background:#f7f8ff;border:1px solid #dfe3ff;border-radius:13px;padding:11px 13px;font-weight:800;color:var(--primary)}.claim-group-body{display:grid;gap:8px;margin-top:8px}.claim-item{padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fff}.mail-box{background:#f8f9ff;border:1px solid #dfe3ff;border-radius:14px;padding:14px}.mail-box textarea{width:100%;min-height:260px;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;line-height:1.6}.role-note{font-size:12px;color:var(--muted);margin-top:7px}.inbox-card{background:#f7f8ff;border:1px solid #dfe3ff;border-radius:14px;padding:13px;margin:10px 0}.message-bubble{padding:10px 12px;border-radius:12px;margin:7px 0;background:#fff;border:1px solid var(--line)}.message-bubble.teacher{background:#eef7ff;border-color:#d7e9ff}.message-meta{font-size:11px;color:var(--muted);margin-bottom:4px}.verify-note{background:#fff8e9;border:1px solid #f1dfb8;border-radius:12px;padding:12px;font-size:12px;line-height:1.7}.ai-connection-note{background:#f3f4ff;border:1px solid #dfe3ff;border-radius:12px;padding:10px 13px;margin:10px 0;color:#4f5bba;font-size:13px}.hidden-by-role{display:none!important}.role-switch{display:flex;gap:7px;align-items:center;margin-top:8px}.role-switch button{border:1px solid #ffffff55;background:#ffffff22;color:#fff;padding:6px 10px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700}.role-switch button.active{background:#fff;color:var(--primary)}
+
+
+.login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(145deg,#eef1ff,#f8f9fc 55%,#e8f7ff)}.login-card{width:min(440px,100%);background:#fff;border:1px solid #e3e6f1;border-radius:24px;padding:30px;box-shadow:0 18px 55px #35408018}.login-mark{width:58px;height:58px;border-radius:18px;background:#eef0ff;display:grid;place-items:center;font-size:30px;margin:0 auto 14px}.login-card h1{text-align:center;font-size:23px;margin:0 0 7px}.login-lead{text-align:center;color:#73788b;font-size:13px;margin:0 0 22px}.role-choice{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0}.role-choice button{border:1px solid #dfe3f0;background:#fff;border-radius:13px;padding:13px;font-weight:800;cursor:pointer;color:#535a78}.role-choice button.selected{border:2px solid #5966c5;background:#f2f3ff;color:#4855b4}.login-field{display:grid;gap:6px;margin:13px 0}.login-field label{font-size:13px;font-weight:800}.login-field input{width:100%;padding:13px;border:1px solid #dfe3f0;border-radius:11px;font:inherit}.login-submit{width:100%;margin-top:10px;padding:14px}.login-error{display:none;background:#fff0f1;color:#b53b45;border:1px solid #ffd5d8;padding:10px 12px;border-radius:10px;font-size:13px;margin-top:12px}.login-error.show{display:block}.login-help{font-size:11px;color:#85899a;line-height:1.7;margin-top:16px}.account-strip{display:flex;gap:10px;align-items:center;margin-top:9px;font-size:12px}.logout-btn{border:1px solid #ffffff66;background:#ffffff22;color:white;border-radius:8px;padding:6px 10px;cursor:pointer}.app-hidden{display:none!important}
+
+.item-photo{width:100%;height:156px;border-radius:13px;overflow:hidden;margin-bottom:11px;background:linear-gradient(135deg,#eef0ff,#f5f7ff);display:flex;align-items:center;justify-content:center;color:#5965bf;font-size:62px}.item-photo img{width:100%;height:100%;object-fit:cover;display:block}.item-photo small{position:absolute;bottom:7px;right:9px;background:#ffffffdf;border-radius:99px;padding:3px 7px;font-size:10px;color:#5965bf}.item-photo-wrap{position:relative}
+</style>
+</head>
+<body>
+<section id="loginScreen" class="login-screen app-hidden">
+  <div class="login-card">
+    <div class="login-mark">🔍</div>
+    <h1>忘れ物ナビ</h1>
+    <p class="login-lead">学校の忘れ物を、かんたんに探そう。</p>
+    <div class="role-choice" aria-label="ログイン区分">
+      <button type="button" id="chooseStudent" class="selected" onclick="chooseLoginRole('student')">🎒 生徒ログイン</button>
+      <button type="button" id="chooseTeacher" onclick="chooseLoginRole('teacher')">👩‍🏫 先生ログイン</button>
+    </div>
+    <form id="loginForm">
+      <div class="login-field"><label for="loginEmail">メールアドレス</label><input id="loginEmail" type="email" autocomplete="username" required placeholder="学校から配布されたメールアドレス"></div>
+      <div class="login-field"><label for="loginPassword">パスワード</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="パスワード"></div>
+      <button class="primary login-submit" type="submit" id="loginSubmit">ログイン</button>
+    </form>
+    <div id="loginError" class="login-error" role="alert"></div>
+    <p class="login-help">アカウントは学校の管理者・先生から配布されたものを使用してください。ログイン区分は登録されたアカウントの権限と照合されます。</p>
+  </div>
+</section>
+<div id="appShell">
+<header>
+<div class="header-inner">
+<div class="brand">🔍 忘れ物ナビ</div>
+<div class="account-strip"><span id="signedInLabel">忘れ物ナビ</span><div class="role-switch"><button type="button" onclick="setRole('student')">🎒 生徒表示</button><button type="button" onclick="setRole('teacher')">👩‍🏫 先生表示</button></div></div>
+<nav>
+<button class="tab active" data-page="search">🔍 探す</button>
+<button class="tab" data-page="place">📍 場所から探す</button>
+<button class="tab" data-page="register">📦 忘れ物を登録</button>
+<button class="tab student-only" data-page="lost">📝 なくした物を申請</button>
+<button class="tab student-only" data-page="inbox">📨 申請状況・返信</button>
+<button class="tab teacher-only" data-page="teacher">📊 先生ページ</button>
+</nav>
+</div>
+</header>
+
+<main>
+<section id="search" class="page active">
+<div class="hero">
+<h1>忘れ物を探そう！</h1><p>キーワードや場所から、学校に届けられた忘れ物を探せます。</p>
+<div class="searchbar"><input id="searchInput" placeholder="例：黒い水筒、体育館、筆箱"><button class="primary" onclick="executeSearch()">検索</button></div>
+</div>
+<div id="notice" class="notice"></div>
+<div class="section-title"><h2>🔎 検索結果</h2><span id="resultCount" class="count"></span></div>
+<div id="searchGrid" class="grid"></div>
+</section>
+
+<section id="place" class="page">
+<div class="hero"><h1>📍 場所から探す</h1><p>忘れ物を見つけた・落とした可能性のある場所を選んでください。</p></div>
+<div id="placeButtons" class="places"></div>
+<div class="section-title"><h2 id="placeHeading">場所を選んでください</h2><span id="placeCount" class="count"></span></div>
+<div id="placeGrid" class="grid"></div>
+</section>
+
+<section id="register" class="page">
+<div class="hero"><h1>📦 忘れ物を登録</h1><p>学校で見つけた忘れ物を登録すると、持ち主が探しやすくなります。</p></div>
+<div class="panel">
+<div class="form-grid">
+<div class="photo-first">
+<label>📷 まず写真をのせよう（任意）</label>
+<input id="regPhoto" type="file" accept="image/*" onchange="previewPhoto(this)">
+<div id="photoPreview" class="photo-preview"></div>
+</div>
+<div class="field"><label>忘れ物の名前 *</label><input id="regTitle" placeholder="例：黒い水筒"></div>
+<div class="field"><label>カテゴリー *</label><select id="regCategory"></select></div>
+<div class="field"><label>見つけた場所 *</label><select id="regPlace"></select></div>
+<div class="field"><label>見つけた日 *</label><input id="regDate" type="date"></div>
+<div class="field"><label>色・特徴</label><input id="regTag" placeholder="例：黒・白いロゴ・星のシール"></div>
+<div class="field"><label>場所の詳細（任意）</label><input id="regDetail" placeholder="例：2階の窓側の席"></div>
+</div>
+<div class="actions"><button class="primary" onclick="registerItem()">忘れ物を登録する</button></div>
+</div>
+</section>
+
+<section id="lost" class="page">
+<div class="hero"><h1>📝 なくした物を申請</h1><p>写真を添付できます。忘れ物の名前や特徴はフォームに入力してください。</p></div>
+
+<div id="lostNotifications" class="notify-card" style="display:none"></div>
+
+<div class="panel">
+<div class="form-grid">
+<div class="photo-first">
+<label>📷 まず写真をのせよう（任意）</label>
+<input id="lostPhoto" type="file" accept="image/*" onchange="previewLostPhoto(this)">
+<div id="lostPhotoPreview" class="photo-preview"></div>
+</div>
+<div class="field"><label>申請者の名前 *</label><input id="lostName" placeholder="例：山田太郎"></div>
+<div class="field"><label>なくした物 *</label><input id="lostTitle" placeholder="例：黒い水筒"></div>
+<div class="field"><label>カテゴリー *</label><select id="lostCategory"></select></div>
+<div class="field"><label>なくした日 *</label><input id="lostDate" type="date"></div>
+<div class="field"><label>最後に見た場所 *</label><select id="lostPlace"></select></div>
+<div class="field"><label>色（任意）</label><input id="lostColor"></div>
+<div class="field"><label>メーカー・ブランド（任意）</label><input id="lostBrand"></div>
+<div class="field"><label>柄・デザイン（任意）</label><input id="lostPattern"></div>
+<div class="field"><label>自分の物だと分かる特徴 *</label><input id="lostFeature" placeholder="例：名前シール、傷、キーホルダー"></div>
+<div class="field full"><label>場所の詳細（任意）</label><input id="lostDetail"></div>
+
+<div class="field full"><label>連絡方法</label><div class="role-note">📨 先生との連絡は、このサイト内の「申請状況・返信」で行います。</div></div>
+<div class="field full"><label>その他（任意）</label><textarea id="lostNotes"></textarea></div>
+</div>
+<div class="actions"><button class="primary" onclick="submitLostReport()">捜索届を提出する</button></div>
+
+</div>
+</section>
+
+
+<section id="inbox" class="page student-only">
+<div class="hero"><h1>📨 申請状況・先生からの返信</h1><p>申請したときの名前を入力すると、申請内容と先生とのサイト内メッセージを確認・返信できます。</p></div>
+<div class="panel"><div class="searchbar" style="margin-top:0"><input id="inboxLookupName" placeholder="申請したときの名前"><button class="primary" onclick="lookupStudentInbox()">確認する</button></div><div id="studentInbox" class="inbox-card">ここに申請状況と先生からの返信が表示されます。</div></div>
+</section>
+
+<section id="teacher" class="page teacher-only">
+<div class="hero"><h1>📊 先生ページ</h1><p>「これ、自分のかも！」申請、今週のメール文、場所ごとの返却状況を確認できます。</p></div>
+<div class="stats">
+<div class="stat"><div id="statAll" class="num">0</div><div class="label">登録された忘れ物</div></div>
+<div class="stat"><div id="statWeek" class="num">0</div><div class="label">今週登録されたもの</div></div>
+<div class="stat"><div id="statReturned" class="num">0</div><div class="label">返却済み</div></div>
+<div class="stat"><div id="statClaims" class="num">0</div><div class="label">確認待ちの申請</div></div>
+</div>
+
+<div class="section-title"><h2>📧 今週の忘れ物メッセージ</h2><button class="primary" onclick="openMailSummary()">文章を作る</button></div>
+<div class="panel mail-template" style="margin-bottom:18px"><p style="margin:0 0 8px;color:var(--muted);font-size:13px">メールを送る機能ではなく、先生がそのままコピーして使える「今週の忘れ物のお知らせ文」を作ります。</p><div id="mailPreview" class="template-preview">「文章を作る」を押すと、今週の件数や種類・場所が入った文章がここに表示されます。</div></div>
+<div class="ai-connection-note"></div>
+<div id="aiAnalysisBanner" class="analysis-banner"><h3>📊 忘れ物の傾向をかんたん分析</h3><p id="aiAnalysisText">登録データを分析しています…</p><div id="aiAnalysisPoints" class="analysis-points"></div></div>
+
+<div class="section-title"><h2>🙋「これ、自分のかも！」申請</h2><span id="claimCount" class="count"></span></div>
+<div id="claimList" class="mini-list"></div>
+<div class="section-title"><h2>📬 サイト内メッセージ</h2></div><div id="teacherInbox" class="mini-list"></div>
+
+<div class="section-title"><h2>📍 場所別ダッシュボード</h2></div>
+<div class="panel"><div id="placeBars"></div></div>
+</section>
+</main>
+</div>
+
+<div id="claimModal" class="modal-bg">
+<div class="modal">
+<h2>🙋 これ、自分のかも！</h2>
+<p id="claimItemText"></p>
+<div class="form-grid">
+<div class="field"><label>名前 *</label><input id="claimName" placeholder="例：山田太郎"></div>
+<div class="field full"><label>担任の先生 *</label><input id="claimHomeroom" list="homeroomSuggestions" placeholder="例：田中先生" autocomplete="off"><datalist id="homeroomSuggestions"><option value="田中先生"><option value="佐藤先生"><option value="鈴木先生"></datalist><small class="role-note">先生ページでは、入力された担任の先生ごとに申請が整理されます。先生の名前は学校で使っている表記で入力してください。</small></div>
+<div class="field full"><label>連絡方法</label><div class="role-note">📨 先生との連絡は、このサイト内のメッセージで行います。</div></div>
+<div class="field full"><label>追加で伝えたい特徴（任意）</label><textarea id="claimMessage" placeholder="公開されていない傷・内側の模様など"></textarea></div>
+</div>
+<div class="actions"><button class="secondary" onclick="closeClaim()">キャンセル</button><button class="primary" onclick="submitClaim()">申請する</button></div>
+</div>
+</div>
+
+<div id="mailModal" class="modal-bg">
+<div class="modal">
+<h2>📧 今週の忘れ物メッセージ</h2>
+<p style="color:var(--muted);font-size:13px">この文章をコピーして、先生からのお知らせなどに貼り付けて使えます。</p>
+<div class="field"><label>件名</label><input id="mailSubject"></div>
+<div class="field" style="margin-top:10px"><label>本文</label><textarea id="mailBody" style="min-height:360px"></textarea></div>
+<div class="actions"><button class="secondary" onclick="closeMailSummary()">閉じる</button><button class="primary" onclick="copyMailText()">📋 文章をコピー</button></div>
+</div>
+</div>
+
+
+<script>
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+let supabaseClient = null;
+let selectedLoginRole = "student";
+let authInitialized = false;
+const places = ["バスロータリー", "飛田給駅バス内", "矢野口バス内", "三鷹バス内", "教室", "廊下", "校庭", "体育館", "更衣室", "ホール", "トイレ", "そのほか", "図書館", "ホワイエ", "下駄箱", "食堂"];
+const categories = ["水筒","筆箱","傘・折りたたみ傘","体育着・ジャージ","制服・衣類","靴・上履き","文房具","学生証・カード類","タブレット・PC","イヤホン・ヘッドホン","その他"];
+let currentClaimItem = null;
+let currentRole = null;
+let pendingRegisterPhoto = "";
+
+const $=id=>document.getElementById(id);
+function uid(prefix){return prefix+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,8)}
+function getItems(){return JSON.parse(localStorage.getItem("wn_items")||"[]")}
+function saveItems(a){localStorage.setItem("wn_items",JSON.stringify(a))}
+function getClaims(){return JSON.parse(localStorage.getItem("wn_claims")||"[]")}
+function saveClaims(a){localStorage.setItem("wn_claims",JSON.stringify(a))}
+function getLost(){return JSON.parse(localStorage.getItem("wn_lost")||"[]")}
+function saveLost(a){localStorage.setItem("wn_lost",JSON.stringify(a))}
+function allItems(){return getItems()}
+
+function init(){
+  // 学校用の初期状態：旧版に含まれていた架空サンプルだけを取り除く
+  const existingItems=getItems();
+  const cleanItems=existingItems.filter(item=>!item.sample && !String(item.id||"").startsWith("sample-"));
+  if(cleanItems.length!==existingItems.length) saveItems(cleanItems);
+  localStorage.removeItem("wn_sample150_seeded");
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>switchPage(b.dataset.page));
+  $("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")executeSearch()});
+  fillSelects();renderSearch(allItems());renderPlaces();setRole(currentRole);refreshTeacher();
+  $("regDate").value=new Date().toISOString().slice(0,10);
+  $("lostDate").value=new Date().toISOString().slice(0,10);
+  $("lostName").addEventListener("blur",()=>{showLostNotifications($("lostName").value.trim());renderStudentInbox($("lostName").value.trim())});
+}
+function fillSelects(){
+  $("regCategory").innerHTML=categories.map(x=>`<option>${x}</option>`).join("");
+  $("lostCategory").innerHTML=categories.map(x=>`<option>${x}</option>`).join("");
+  ["regPlace","lostPlace"].forEach(id=>$(id).innerHTML=places.map(x=>`<option>${x}</option>`).join(""));
+}
+function setRole(role){
+  currentRole=role;
+  document.querySelectorAll(".student-only").forEach(el=>el.classList.toggle("hidden-by-role",role!=="student"));
+  document.querySelectorAll(".teacher-only").forEach(el=>el.classList.toggle("hidden-by-role",role!=="teacher"));
+  if(role!=="teacher" && $("teacher").classList.contains("active"))switchPage("search");
+  if(role!=="student" && $("lost").classList.contains("active"))switchPage("search");
+  if($("signedInLabel"))$("signedInLabel").textContent=role==="teacher"?"👩‍🏫 先生としてログイン中":"🎒 生徒としてログイン中";
+}
+function switchPage(id){
+  if(id==="teacher" && currentRole!=="teacher"){alert("先生ページは先生のみ見られます。");return;}
+  if(id==="lost" && currentRole!=="student"){alert("「なくした物を申請」は生徒向けページです。");return;}
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  $(id).classList.add("active");
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+  if(id==="teacher")refreshTeacher();
+  if(id==="lost"){const n=$("lostName").value.trim();if(n)showLostNotifications(n);}
+  if(id==="inbox"){const n=$("inboxLookupName").value.trim();if(n)renderStudentInbox(n);}
+}
+function executeSearch(){
+  const q=$("searchInput").value.trim().toLowerCase();
+  const items=allItems().filter(x=>!q || [x.title,x.place,x.category,x.tag,x.detail].join(" ").toLowerCase().includes(q));
+  renderSearch(items);
+}
+function renderSearch(items){
+  $("resultCount").textContent=`${items.length}件`;
+  $("searchGrid").innerHTML=items.length?items.map(itemCard).join(""):`<div class="empty" style="grid-column:1/-1">該当する忘れ物が見つかりませんでした。</div>`;
+}
+function categoryIcon(category){return ({"水筒":"🥤","筆箱":"✏️","傘・折りたたみ傘":"🌂","体育着・ジャージ":"👕","制服・衣類":"🧥","靴・上履き":"👟","文房具":"📓","学生証・カード類":"🪪","タブレット・PC":"📱","イヤホン・ヘッドホン":"🎧","その他":"📦"})[category]||"📦";}
+function itemCard(x){
+  const thumb=x.photo?`<img src="${x.photo}" alt="${esc(x.title)}の写真">`:`<div class="item-photo">${x.icon||categoryIcon(x.category)}</div>`;
+  return `<article class="card">
+    <div class="item-photo-wrap"><div class="item-photo">${thumb}</div>${x.photo?`<small>登録写真</small>`:`<small>写真イメージ</small>`}</div><div class="item-title">${esc(x.title)}</div>
+    <div class="meta">📍 ${esc(x.place)}${x.detail?`（${esc(x.detail)}）`:""}<br>📅 ${esc(x.date)}<br>🏷️ ${esc(x.category||"その他")}</div>
+    <span class="tag">${esc(x.tag||"特徴情報なし")}</span>
+    <button class="primary claim" onclick="openClaim('${x.id}')">🙋 これ、自分のかも！</button>
+    ${currentRole==="teacher"?`<button class="secondary claim" onclick="toggleReturned('${x.id}')">${x.returned?"↩️ 返却済みを取り消す":"✅ 返却済みにする"}</button>`:""}
+  </article>`;
+}
+function renderPlaces(){
+  $("placeButtons").innerHTML=places.map((p,i)=>`<button class="place-btn" onclick="filterPlace('${escAttr(p)}',this)">${p}</button>`).join("");
+}
+function filterPlace(place,btn){
+  document.querySelectorAll(".place-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
+  const items=allItems().filter(x=>x.place===place);$("placeHeading").textContent=`📍 ${place}`;$("placeCount").textContent=`${items.length}件`;
+  $("placeGrid").innerHTML=items.length?items.map(itemCard).join(""):`<div class="empty" style="grid-column:1/-1">この場所の登録はまだありません。</div>`;
+}
+function openClaim(id){
+  currentClaimItem=allItems().find(x=>x.id===id); if(!currentClaimItem)return;
+  $("claimItemText").innerHTML=`<strong>${esc(currentClaimItem.title)}</strong>（${esc(currentClaimItem.place)}）について申請します。`;
+  $("claimModal").classList.add("show");$("claimName").focus();
+}
+function closeClaim(){$("claimModal").classList.remove("show");currentClaimItem=null}
+function getMessages(){return JSON.parse(localStorage.getItem("wn_messages")||"[]")}
+function saveMessages(a){localStorage.setItem("wn_messages",JSON.stringify(a))}
+function addMessage(threadId,from,text){const a=getMessages();a.push({id:uid("msg"),threadId,from,text,createdAt:new Date().toISOString()});saveMessages(a)}
+function messageThread(threadId){return getMessages().filter(m=>m.threadId===threadId)}
+function submitClaim(){
+  if(!$('claimName').value.trim()){alert("名前を入力してください。");return}
+  if(!$('claimHomeroom').value.trim()){alert("担任の先生を入力してください。");$('claimHomeroom').focus();return}
+  const claim={id:uid("claim"),threadId:uid("thread"),itemId:currentClaimItem.id,itemTitle:currentClaimItem.title,itemPlace:currentClaimItem.place,name:$('claimName').value.trim(),homeroomTeacher:$('claimHomeroom').value.trim(),method:'サイト内メッセージ',message:$('claimMessage').value.trim(),createdAt:new Date().toISOString(),status:"未対応"};
+  const claims=getClaims();claims.push(claim);saveClaims(claims);
+  addMessage(claim.threadId,"system","申請を受け付けました。先生からの返信はこちらで確認できます。");
+  const name=claim.name;closeClaim();showNotice("申請しました！先生からの回答は「申請状況・返信」から確認できます。");refreshTeacher();
+  renderStudentInbox(name);$('inboxLookupName').value=name;
+  ["claimName","claimHomeroom","claimMessage"].forEach(id=>$(id).value="");
+}
+
+function showNotice(t){$("notice").textContent="✅ "+t;$("notice").classList.add("show");setTimeout(()=>$("notice").classList.remove("show"),4500)}
+function registerItem(){
+  const title=$("regTitle").value.trim();if(!title){alert("忘れ物の名前を入力してください。");return}
+  const icons={"水筒":"🥤","筆箱":"✏️","傘・折りたたみ傘":"🌂","体育着・ジャージ":"👕","制服・衣類":"🧥","靴・上履き":"👟","文房具":"📓","学生証・カード類":"🪪","タブレット・PC":"📱","イヤホン・ヘッドホン":"🎧","その他":"📦"};
+  const item={id:uid("item"),icon:icons[$("regCategory").value]||"📦",title,category:$("regCategory").value,place:$("regPlace").value,date:$("regDate").value||new Date().toISOString().slice(0,10),tag:$("regTag").value.trim(),detail:$("regDetail").value.trim(),source:"user",photo:pendingRegisterPhoto||""};
+  const a=getItems();a.unshift(item);saveItems(a);
+  const reports=getLost(),ns=getNotifications();
+  reports.forEach(r=>{if(isSimilar(r,item))ns.unshift({id:uid("notice"),reportId:r.id,name:r.name,itemId:item.id,itemTitle:item.title,itemPlace:item.place,createdAt:new Date().toISOString(),read:false})});
+  saveNotifications(ns);
+  ["regTitle","regTag","regDetail"].forEach(id=>$(id).value="");$("regPhoto").value="";$("photoPreview").innerHTML="";pendingRegisterPhoto="";
+  alert(ns.some(n=>n.itemId===item.id)?"忘れ物を登録しました！似た捜索届があるため、該当する申請者への通知を作成しました。":"忘れ物を登録しました！");
+  switchPage("search");renderSearch(allItems());
+}
+function previewPhoto(input){
+  if(!input.files[0]){pendingRegisterPhoto="";return;}
+  const r=new FileReader();r.onload=e=>{pendingRegisterPhoto=e.target.result;$("photoPreview").innerHTML=`<img src="${e.target.result}" alt="選択した忘れ物の写真">`;};r.readAsDataURL(input.files[0]);
+}
+function previewLostPhoto(input){
+  if(!input.files[0])return;
+  const r=new FileReader();
+  r.onload=e=>$("lostPhotoPreview").innerHTML=`<img src="${e.target.result}" alt="選択したなくし物の写真">`;
+  r.readAsDataURL(input.files[0]);
+
+}
+
+
+// 写真は添付・表示のみ。AIによる写真分析は行いません。
+
+function getNotifications(){return JSON.parse(localStorage.getItem("wn_notifications")||"[]")}
+function saveNotifications(a){localStorage.setItem("wn_notifications",JSON.stringify(a))}
+
+function submitLostReport(){
+  const name=$("lostName").value.trim(),title=$("lostTitle").value.trim(),feature=$("lostFeature").value.trim();
+  if(!name||!title||!feature){alert("名前・なくした物・自分の物だと分かる特徴を入力してください。");return}
+  const threadId=uid("thread");
+  const report={id:uid("lost"),threadId,name,title,category:$("lostCategory").value,date:$("lostDate").value,place:$("lostPlace").value,color:$("lostColor").value.trim(),brand:$("lostBrand").value.trim(),pattern:$("lostPattern").value.trim(),feature,detail:$("lostDetail").value.trim(),method:"サイト内メッセージ",notes:$("lostNotes").value.trim(),createdAt:new Date().toISOString(),status:"受付済み"};
+  const a=getLost();a.unshift(report);saveLost(a);addMessage(threadId,"system","捜索届を受け付けました。先生からの連絡はこちらに届きます。");
+  const matches=allItems().filter(item=>isSimilar(report,item));
+  if(matches.length){const ns=getNotifications();matches.slice(0,5).forEach(item=>ns.unshift({id:uid("notice"),reportId:report.id,name:report.name,itemId:item.id,itemTitle:item.title,itemPlace:item.place,createdAt:new Date().toISOString(),read:false}));saveNotifications(ns);}
+  alert(matches.length?`捜索届を提出しました！似た忘れ物が${matches.length}件見つかりました。`:`捜索届を提出しました！似た忘れ物が見つかったらサイト内でお知らせします。`);
+  showLostNotifications(name);renderStudentInbox(name);$("inboxLookupName").value=name;
+  ["lostName","lostTitle","lostColor","lostBrand","lostPattern","lostFeature","lostDetail","lostNotes"].forEach(id=>$(id).value="");$("lostPhoto").value="";$("lostPhotoPreview").innerHTML="";refreshTeacher();
+}
+
+function normalize(s){return String(s||"").toLowerCase().replace(/\s/g,"")}
+function isSimilar(report,item){
+  const a=normalize(report.title+" "+report.category+" "+report.color+" "+report.brand+" "+report.pattern);
+  const b=normalize(item.title+" "+item.category+" "+item.tag);
+  let score=0;
+  if(report.category===item.category)score+=3;
+  if(report.place===item.place)score+=2;
+  const words=["水筒","筆箱","傘","体育","ジャージ","制服","靴","上履き","文房具","学生証","カード","タブレット","イヤホン","ノート"];
+  words.forEach(w=>{if(a.includes(w)&&b.includes(w))score+=2});
+  ["黒","白","青","紺","水色","赤","ピンク","緑","黄色","茶"].forEach(c=>{if(a.includes(c)&&b.includes(c))score+=1});
+  if(normalize(report.feature).split(/[・、, ]/).some(w=>w.length>=2&&b.includes(w)))score+=1;
+  return score>=4;
+}
+
+function showLostNotifications(name){
+  const box=$("lostNotifications");if(!box)return;
+  const ns=getNotifications().filter(n=>n.name===name);
+  if(!ns.length){box.style.display="none";box.innerHTML="";return}
+  box.style.display="block";
+  box.innerHTML=`<h3>🔔 ${esc(name)}さんへの通知</h3>`+
+    ns.slice(0,8).map(n=>`<div class="message-bubble"><p>「${esc(n.itemTitle)}」が${esc(n.itemPlace)}に登録されています。あなたの申請と似ている可能性があります。</p><button class="secondary" onclick="openClaim('${n.itemId}')">🙋 これ、私のかも！申請する</button></div>`).join("");
+}
+
+
+
+function refreshTeacher(){
+  const items=allItems(), claims=getClaims();
+  const {mon,sun}=weekRange();
+  const week=items.filter(x=>{const d=new Date(x.date+"T00:00:00");return d>=mon&&d<=sun});
+  const returned=items.filter(x=>x.returned).length;
+  $("statAll").textContent=items.length;$("statWeek").textContent=week.length;$("statReturned").textContent=returned;$("statClaims").textContent=claims.filter(c=>c.status!=="連絡済み").length;
+  $("claimCount").textContent=`${claims.length}件`;
+  const teacherGroups={};
+  claims.forEach(c=>{const teacher=(c.homeroomTeacher||"担任未入力").trim()||"担任未入力";(teacherGroups[teacher]??=[]).push(c)});
+  const teacherEntries=Object.entries(teacherGroups).sort((a,b)=>a[0].localeCompare(b[0],"ja"));
+  $("claimList").innerHTML=teacherEntries.length?teacherEntries.map(([teacher,teacherClaims])=>{
+    const itemGroups={};teacherClaims.forEach(c=>{const key=c.itemId||c.itemTitle||"unknown";(itemGroups[key]??=[]).push(c)});
+    const itemHtml=Object.entries(itemGroups).map(([key,cs])=>{
+      const first=cs[0];const item=items.find(x=>x.id===key);const category=item?.category||"その他";
+      return `<div class="claim-group"><div class="claim-group-title"><span>🏷️ ${esc(category)}　｜　${esc(first.itemTitle)}</span><span>${cs.length}件</span></div><div class="claim-group-body">${cs.map(c=>`<div class="claim-item"><strong>🙋 ${esc(c.name)} さん</strong><div class="meta">📍 ${esc(c.itemPlace)}　📅 ${new Date(c.createdAt).toLocaleString("ja-JP")}<br>担任：${esc(c.homeroomTeacher||"未入力")}<br>連絡方法：サイト内メッセージ${c.message?`<br>💬 ${esc(c.message)}`:""}<br></div><div class="inbox-card"><strong>💬 メッセージ</strong><div>${messageThread(c.threadId||c.id).map(m=>`<div class="message-bubble ${m.from==="teacher"?"teacher":""}"><div class="message-meta">${m.from==="teacher"?"先生":m.from==="system"?"システム":"生徒"}・${new Date(m.createdAt).toLocaleString("ja-JP")}</div>${esc(m.text)}</div>`).join("")||"まだメッセージはありません。"}</div><div class="field full"><label>先生からの返信</label><textarea id="custom-${c.id}" placeholder="生徒への連絡内容を自由に入力してください。" rows="4"></textarea></div><button class="primary" onclick="sendTeacherReply('${c.id}')">📨 返信を送る</button></div><div style="margin-top:9px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="status ${c.status==="返信済み"?"done":""}">${esc(c.status)}</span><button class="secondary danger" onclick="deleteClaim('${c.id}')">削除</button></div></div>`).join("")}</div></div>`;
+    }).join("");
+    return `<section class="teacher-claim-section"><div class="claim-group-title" style="margin-bottom:10px"><span>👩‍🏫 担任：${esc(teacher)}</span><span>${teacherClaims.length}件</span></div>${itemHtml}</section>`;
+  }).join(""):`<div class="empty">「これ、自分のかも！」申請はまだありません。</div>`;
+  const counts={};items.forEach(x=>counts[x.place]=(counts[x.place]||0)+1);
+  const max=Math.max(1,...Object.values(counts));
+  $("placeBars").innerHTML=Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([p,n])=>{
+    const r=items.filter(x=>x.place===p&&x.returned).length;const rate=n?Math.round(r/n*100):0;
+    const width=n/max*100;
+    return `<div class="barrow"><div class="barlabel"><span>📍 ${esc(p)}</span><b>${n}件・返却率 ${rate}%</b></div><div class="bar"><span class="count-bar" style="width:${width}%"></span><span class="return-bar" style="width:${rate}%"></span></div><div class="meta" style="font-size:11px;margin-top:3px">返却済み ${r}件 / ${n}件</div></div>`;
+  }).join("")+`<div class="bar-legend"><span><i class="legend-dot purple-dot"></i>忘れ物の数</span><span><i class="legend-dot red-dot"></i>返却率</span></div>`;
+  refreshTeacherInbox();
+  updateAIAnalysis(week,items);
+  if($("mailPreview")) $("mailPreview").textContent=buildMailBody(week);
+}
+
+function sendTeacherReply(claimId){
+  if(currentRole!=="teacher"){alert("先生のみ返信できます。");return}
+  const c=getClaims().find(x=>x.id===claimId);if(!c)return;
+  const body=$("custom-"+claimId)?.value.trim()||"";if(!body){alert("返信内容を入力してください。");return}
+  addMessage(c.threadId||c.id,"teacher",body);const a=getClaims();const x=a.find(v=>v.id===claimId);if(x)x.status="返信済み";saveClaims(a);refreshTeacher();alert("サイト内メッセージを送信しました。");
+}
+function sendThreadReply(threadId){
+  if(currentRole!=="teacher"){alert("先生のみ返信できます。");return}
+  const body=$("threadcustom-"+threadId)?.value.trim()||"";if(!body){alert("返信内容を入力してください。");return}
+  addMessage(threadId,"teacher",body);refreshTeacher();alert("サイト内メッセージを送信しました。");
+}
+
+function renderStudentInbox(name){
+  const box=$("studentInbox");if(!box)return;
+  if(!name){box.textContent="申請したときの名前を入力して「返信を確認」を押してください。";return}
+  const reports=getLost().filter(r=>r.name.trim()===name.trim());
+  const claims=getClaims().filter(c=>c.name.trim()===name.trim());
+  const threads=[...reports.map(r=>({id:r.threadId,title:r.title,kind:"捜索届"})),...claims.map(c=>({id:c.threadId||c.id,title:c.itemTitle,kind:"持ち主申請"}))];
+  if(!threads.length){box.textContent="この名前の申請はまだありません。";return}
+  box.innerHTML=threads.map(t=>{const msgs=messageThread(t.id);const statusMsg=msgs.some(m=>m.from==="teacher")?"先生から返信があります":"先生の確認待ちです";return `<div class="inbox-card" style="background:#fff"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><strong>${esc(t.kind)}：${esc(t.title)}</strong><span class="status ${msgs.some(m=>m.from==="teacher")?"done":""}">${statusMsg}</span></div>${msgs.map(m=>`<div class="message-bubble ${m.from==="teacher"?"teacher":""}"><div class="message-meta">${m.from==="teacher"?"先生":m.from==="system"?"システム":"生徒"}・${new Date(m.createdAt).toLocaleString("ja-JP")}</div>${esc(m.text)}</div>`).join("")||`<p class="role-note">まだメッセージはありません。</p>`}<div class="field full" style="margin-top:10px"><label>先生への返信</label><textarea id="studentreply-${t.id}" rows="3" placeholder="先生に伝えたいことを入力してください。"></textarea></div><button class="primary" onclick="sendStudentReply('${t.id}','${esc(name)}')">📨 この申請について返信する</button></div>`;}).join("");
+}
+function sendStudentReply(threadId, name){
+  const ownsClaim=getClaims().some(c=>(c.threadId||c.id)===threadId && c.name.trim()===name.trim());
+  const ownsReport=getLost().some(r=>r.threadId===threadId && r.name.trim()===name.trim());
+  if(!ownsClaim&&!ownsReport){alert("この申請の返信権限を確認できませんでした。");return}
+  const input=$("studentreply-"+threadId);const body=input?.value.trim()||"";
+  if(!body){alert("返信内容を入力してください。");return}
+  addMessage(threadId,"student",body);renderStudentInbox(name);alert("サイト内メッセージを送信しました。");
+}
+function lookupStudentInbox(){const name=$("inboxLookupName").value.trim();if(!name){alert("申請したときの名前を入力してください。");return}renderStudentInbox(name);}
+function refreshTeacherInbox(){
+  const box=$("teacherInbox");if(!box)return;
+  const claimGroups={};getClaims().forEach(c=>{const teacher=(c.homeroomTeacher||"担任未入力").trim()||"担任未入力";(claimGroups[teacher]??=[]).push({id:c.threadId||c.id,name:c.name,title:c.itemTitle,kind:"持ち主申請"})});
+  const lost=getLost().map(r=>({id:r.threadId,name:r.name,title:r.title,kind:"捜索届"}));
+  const sections=Object.entries(claimGroups).sort((a,b)=>a[0].localeCompare(b[0],"ja")).map(([teacher,threads])=>`<section class="teacher-claim-section"><div class="claim-group-title"><span>👩‍🏫 担任：${esc(teacher)}</span><span>${threads.length}件</span></div>${threads.map(t=>teacherThreadCard(t)).join("")}</section>`);
+  if(lost.length)sections.push(`<section><div class="claim-group-title">📝 捜索届（担任の先生の指定なし）</div>${lost.map(t=>teacherThreadCard(t)).join("")}</section>`);
+  box.innerHTML=sections.length?sections.join(""):`<div class="empty">メッセージはまだありません。</div>`;
+}
+function teacherThreadCard(t){return `<div class="mini"><strong>${esc(t.name)} さん｜${esc(t.kind)}：${esc(t.title)}</strong>${messageThread(t.id).map(m=>`<div class="message-bubble ${m.from==="teacher"?"teacher":""}"><div class="message-meta">${m.from==="teacher"?"先生":m.from==="system"?"システム":"生徒"}・${new Date(m.createdAt).toLocaleString("ja-JP")}</div>${esc(m.text)}</div>`).join("")}<div class="field full" style="margin-top:8px"><label>先生からの返信</label><textarea id="threadcustom-${t.id}" placeholder="生徒への連絡内容を自由に入力してください。" rows="4"></textarea></div><button class="primary" onclick="sendThreadReply('${t.id}')">📨 返信する</button></div>`}
+function toggleReturned(id){
+  if(currentRole!=="teacher"){alert("返却済みへの変更は先生のみ行えます。");return;}
+  const a=getItems(),x=a.find(v=>v.id===id);
+  const current=allItems().find(v=>v.id===id);
+  if(current){const ov=JSON.parse(localStorage.getItem("wn_returned_overrides")||"{}");ov[id]=!current.returned;localStorage.setItem("wn_returned_overrides",JSON.stringify(ov));if(x){x.returned=ov[id];saveItems(a)}refreshTeacher();renderSearch(allItems());if($('place').classList.contains('active')){const active=document.querySelector('.place-btn.active');if(active)filterPlace(active.textContent,active)}}
+}
+function weekRange(){const now=new Date(),day=now.getDay(),diff=day===0?6:day-1;const mon=new Date(now);mon.setHours(0,0,0,0);mon.setDate(now.getDate()-diff);const sun=new Date(mon);sun.setDate(mon.getDate()+6);sun.setHours(23,59,59,999);return {mon,sun}}
+function weeklyStats(){const {mon,sun}=weekRange();const week=allItems().filter(x=>{const d=new Date(x.date+"T00:00:00");return d>=mon&&d<=sun});const cats={},placesCount={};week.forEach(x=>{cats[x.category||"その他"]=(cats[x.category||"その他"]||0)+1;placesCount[x.place]=(placesCount[x.place]||0)+1});return {week,cats,placesCount}}
+function buildMailBody(week){
+  const {cats,placesCount}=weeklyStats();
+  if(!week.length)return `先生方へ
+
+今週の忘れ物は0件でした。
+
+来週も、忘れ物を見つけたら「忘れ物ナビ」へ登録をお願いします。`;
+  const combos={};week.forEach(x=>{const key=`${x.category||"その他"}（${x.place}）`;combos[key]=(combos[key]||0)+1});
+  const topCats=Object.entries(cats).sort((a,b)=>b[1]-a[1]);
+  const topPlaces=Object.entries(placesCount).sort((a,b)=>b[1]-a[1]);
+  const lines=[`先生方へ`,``,`今週の忘れ物は ${week.length}件 でした。`,``,`【忘れ物の種類・場所】`];
+  Object.entries(combos).sort((a,b)=>b[1]-a[1]).slice(0,12).forEach(([k,n])=>lines.push(`・${k} ${n}件`));
+  lines.push(``,`【多かった傾向】`,`・種類では「${topCats[0][0]}」が ${topCats[0][1]}件で最も多く登録されました。`,`・場所では「${topPlaces[0][0]}」が ${topPlaces[0][1]}件で最も多く登録されました。`,``,`心当たりのある人は「忘れ物ナビ」で確認してください。`,`「これ、自分のかも！」から申請できます。`,``,`ご協力をよろしくお願いします。`);
+  return lines.join("\n");
+}
+function openMailSummary(){const {week}=weeklyStats();$("mailSubject").value=`【忘れ物ナビ】今週の忘れ物は${week.length}件でした`;$("mailBody").value=buildMailBody(week);$("mailPreview").textContent=$("mailBody").value;$("mailModal").classList.add("show");}
+function closeMailSummary(){$("mailModal").classList.remove("show")}
+function copyMailText(){const text=`件名：${$("mailSubject").value}\n\n${$("mailBody").value}`;if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(()=>alert("メール用の文章をコピーしました！"),()=>fallbackCopy(text))}else fallbackCopy(text)}
+function fallbackCopy(text){const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();alert("メール用の文章をコピーしました！")}
+function updateAIAnalysis(week,items){
+  const text=$("aiAnalysisText"),points=$("aiAnalysisPoints");if(!text||!points)return;
+  if(!items.length){text.textContent="まだ分析できる忘れ物データがありません。";points.innerHTML="";return}
+  const cat={},place={},returnedByPlace={};items.forEach(x=>{cat[x.category||"その他"]=(cat[x.category||"その他"]||0)+1;place[x.place]=(place[x.place]||0)+1});
+  Object.keys(place).forEach(p=>{const all=items.filter(x=>x.place===p);const r=all.filter(x=>x.returned).length;returnedByPlace[p]=all.length?Math.round(r/all.length*100):0});
+  const topCat=Object.entries(cat).sort((a,b)=>b[1]-a[1])[0];const topPlace=Object.entries(place).sort((a,b)=>b[1]-a[1])[0];
+  const weekRate=week.length?Math.round(week.filter(x=>x.returned).length/week.length*100):0;
+  text.innerHTML=`現在の登録データから、<b>「どんな物が」「どこで」多いか</b>と返却状況を自動集計しています。今週は ${week.length}件登録され、今週登録分の返却率は ${weekRate}% です。`;
+  points.innerHTML=`<div class="analysis-point"><span>多い種類</span><b>${esc(topCat[0])}</b><div class="meta">${topCat[1]}件</div></div><div class="analysis-point"><span>多い場所</span><b>${esc(topPlace[0])}</b><div class="meta">${topPlace[1]}件</div></div><div class="analysis-point"><span>返却率が高い場所</span><b>${esc(Object.entries(returnedByPlace).sort((a,b)=>b[1]-a[1])[0][0])}</b><div class="meta">${Object.entries(returnedByPlace).sort((a,b)=>b[1]-a[1])[0][1]}%</div></div>`;
+}
+
+function contactClaim(id){
+  const a=getClaims(),c=a.find(x=>x.id===id);if(!c)return;
+  c.status="連絡済み";c.contactedAt=new Date().toISOString();saveClaims(a);refreshTeacher();alert(`${c.name} さんへの連絡を「連絡済み」にしました。`);
+}
+function deleteClaim(id){if(!confirm("この申請を削除しますか？"))return;saveClaims(getClaims().filter(x=>x.id!==id));refreshTeacher()}
+function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function escAttr(s){return String(s).replace(/'/g,"\\'")}
+function chooseLoginRole(role){
+  selectedLoginRole=role;
+  $("chooseStudent").classList.toggle("selected",role==="student");
+  $("chooseTeacher").classList.toggle("selected",role==="teacher");
+}
+function showLoginError(message){const el=$("loginError");el.textContent=message;el.classList.add("show")}
+function clearLoginError(){$("loginError").textContent="";$("loginError").classList.remove("show")}
+function showApp(role){
+  $("loginScreen").classList.add("app-hidden");$("appShell").classList.remove("app-hidden");
+  setRole(role);
+  if(!authInitialized){init();authInitialized=true;}
+  else {renderSearch(allItems());renderPlaces();refreshTeacher();}
+}
+async function handleLogin(event){
+  event.preventDefault();clearLoginError();
+  if(!window.supabase || SUPABASE_URL.startsWith("YOUR_") || SUPABASE_ANON_KEY.startsWith("YOUR_")){
+    showLoginError("ログイン機能の接続設定がまだです。管理者がSupabaseのURLと公開キーを設定してください。");return;
+  }
+  const button=$("loginSubmit");button.disabled=true;button.textContent="確認中…";
+  try{
+    const {data,error}=await supabaseClient.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});
+    if(error)throw error;
+    const {data:profile,error:profileError}=await supabaseClient.from("profiles").select("role,display_name").eq("id",data.user.id).single();
+    if(profileError || !profile)throw new Error("このアカウントの利用権限が登録されていません。学校の管理者に確認してください。");
+    if(profile.role!==selectedLoginRole){await supabaseClient.auth.signOut();throw new Error("選択したログイン区分と、このアカウントの権限が一致しません。");}
+    showApp(profile.role);
+    if(profile.display_name)$("signedInLabel").textContent=(profile.role==="teacher"?"👩‍🏫 ":"🎒 ")+profile.display_name+" さん";
+  }catch(err){showLoginError(err.message||"ログインできませんでした。メールアドレスとパスワードを確認してください。");}
+  finally{button.disabled=false;button.textContent="ログイン";}
+}
+async function logout(){if(supabaseClient)await supabaseClient.auth.signOut();currentRole=null;$("appShell").classList.add("app-hidden");$("loginScreen").classList.remove("app-hidden");$("loginPassword").value="";clearLoginError();}
+async function bootAuth(){
+  // 導入準備版：現在はブラウザ内の試験用表示です。正式運用ではサーバー認証と権限確認を有効化してください。
+  showApp("student");
+  return;
+  $("loginForm").addEventListener("submit",handleLogin);
+  if(!window.supabase || SUPABASE_URL.startsWith("YOUR_") || SUPABASE_ANON_KEY.startsWith("YOUR_"))return;
+  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  const {data:{session}}=await supabaseClient.auth.getSession();
+  if(session){
+    const {data:profile}=await supabaseClient.from("profiles").select("role,display_name").eq("id",session.user.id).single();
+    if(profile && ["student","teacher"].includes(profile.role))showApp(profile.role);
+    else await supabaseClient.auth.signOut();
+  }
+}
+bootAuth();
+</script>
+</body>
+</html>
